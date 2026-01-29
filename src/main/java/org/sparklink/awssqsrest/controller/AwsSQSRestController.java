@@ -25,18 +25,23 @@ public class AwsSQSRestController {
     @Value("${cloud.aws.end-point.uri}")
     private String endPoint;
 
+    @Value("${cloud.aws.sqs.queue-name}")
+    private String queueName;
+
     @GetMapping("/send/{message}")
     public String sendMessageToFIFOQueue(@PathVariable String message){
-        sqsTemplate.send(sqsSendOptions -> sqsSendOptions.queue("sparklinkts-queue").payload(message));
-        logger.info(message + " -- sent successfully to the FIFO Queue");
-        return message + " -- sent successfully to the FIFO Queue";
+        sqsTemplate.send(sqsSendOptions -> sqsSendOptions.queue(queueName).payload(message));
+
+        logger.info("Queue Name : " + queueName);
+        logger.info(message + " -- message sent successfully to the FIFO Queue");
+        return "Queue Name : " + queueName + " :::: " + message + " -- message sent successfully to the FIFO Queue";
     }
 
 
-    @SqsListener("sparklinkts-queue")
+    /*@SqsListener(queueName)
     public void loadMessageFromSQS(String messages){
         logger.info("Message from FIFO SQS Queue {} : " + messages);
-    }
+    }*/
 
 
 

@@ -8,3 +8,5 @@ cloud:
       secret-key: <>
     end-point:
       uri: <>
+    sqs:
+      queue-name: sparklinkts-queue
